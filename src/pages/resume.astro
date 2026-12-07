@@ -11,10 +11,10 @@ import TopNavbar from "../components/TopNavbar.astro"
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="generator" content={Astro.generator} />
         
-        <link rel="stylesheet" href="./styles/index.css">
-        <link rel="stylesheet" href="./styles/mode-toggle.css">
+        <link rel="stylesheet" href="/styles/index.css">
+        <link rel="stylesheet" href="/styles/mode-toggle.css">
         
-        <script src="./scripts/themes.js" defer></script>
+        <script src="/scripts/themes.js" defer></script>
 
         <title>My Resume</title>
     </head>
@@ -35,7 +35,7 @@ import TopNavbar from "../components/TopNavbar.astro"
         <main id="main">
             <iframe id="resume"
                 title="My Resume PDF"
-                src="assets/My-Resume.pdf#zoom=60"
+                src="/assets/My-Resume.pdf#zoom=60"
                 width="600"
                 height="600"
                 loading="lazy">
@@ -44,7 +44,7 @@ import TopNavbar from "../components/TopNavbar.astro"
 
         <footer>
             <span>
-                Download <a href="assets/My-Resume.pdf" download>my resume</a>
+                Download <a href="/assets/My-Resume.pdf" download>my resume</a>
             </span>
         </footer>
     </body>
