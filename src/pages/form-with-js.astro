@@ -1,0 +1,74 @@
+---
+import ThemeToggle from "../components/ThemeToggle.astro"
+import TopNavbar from "../components/TopNavbar.astro"
+
+---
+
+<html lang="en" class="dark">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="generator" content={Astro.generator} />
+        
+        <link rel="stylesheet" href="/styles/index.css">
+        <link rel="stylesheet" href="/styles/form.css">
+        <link rel="stylesheet" href="/styles/mode-toggle.css">
+
+        <script src="/scripts/form.js" defer></script>
+        <script src="/scripts/themes.js" defer></script>
+
+        <!--Hide js dependent elements if js is disabled/breaks-->
+        <noscript>
+            <style>
+                #chars_remaining {
+                    display:none;
+                }
+            </style>
+        </noscript>
+
+        <title>Feedback Form With JS</title>
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to main content</a>
+
+        <!--Main Navbar-->
+        <TopNavbar />
+
+        <header>
+            <h1 role="banner" aria-label="Feedback form">Feedback Form (with js)</h1>
+        </header>
+
+        <main id="main">
+            <!--Light/Dark mode toggle, make invisible until js loads-->
+            <ThemeToggle />
+
+            <form method="post" action="https://httpbin.org/post" aria-live="polite">
+                <label for="name">Enter your name:</label>
+                <input type="text" id="name" name="name" autocomplete="name" minlength="1" maxlength="100" required>
+
+                <label for="email">Enter your email:</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+
+                <div id="comment_container" aria-label="comment area">
+                    <label for="comments">Comments?</label>
+                    <input type="textarea" id="comments" name="comments" aria-describedby="chars_remaining" minlength="10" maxlength="1000" required>
+                    
+                    <p id="chars_remaining">
+                        <span id="character_message">Characters remaining: </span>
+                        <span id="num_remaining">1000</span>
+                    </p>
+                </div>
+
+                <input type="hidden" id="possible_bot" name="possible_bot" value="true">
+                <input type="hidden" id="form_errors" name="form_errors" value="">
+                
+                <button type="submit" aria-label="submit form">Submit</button>
+            </form>
+        </main>
+
+        <footer>
+            <p>Trouble with the form? Try the <a href="./form-no-js.html">form without JavaScript</a></p>
+        </footer>
+    </body>    
+</html>

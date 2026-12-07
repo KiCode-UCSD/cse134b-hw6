@@ -1,0 +1,51 @@
+---
+import ThemeToggle from "../components/ThemeToggle.astro"
+import TopNavbar from "../components/TopNavbar.astro"
+
+---
+
+<html lang="en" class="dark">
+    <head>
+        <!--link css and metadata-->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="generator" content={Astro.generator} />
+        
+        <link rel="stylesheet" href="./styles/index.css">
+        <link rel="stylesheet" href="./styles/mode-toggle.css">
+        
+        <script src="./scripts/themes.js" defer></script>
+
+        <title>My Resume</title>
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to main content</a>
+
+        <!--Main Navbar-->
+        <TopNavbar />
+
+        <header>
+            <h1>My Resume</h1>
+        </header>
+
+        <!--Light/Dark mode toggle, make invisible until js loads-->
+        <ThemeToggle />
+
+        <main id="main">
+            <iframe id="resume"
+                title="My Resume PDF"
+                src="assets/My-Resume.pdf#zoom=60"
+                width="600"
+                height="600"
+                loading="lazy">
+            </iframe>
+        </main>
+
+        <footer>
+            <span>
+                Download <a href="assets/My-Resume.pdf" download>my resume</a>
+            </span>
+        </footer>
+    </body>
+</html>
