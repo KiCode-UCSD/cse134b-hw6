@@ -1,0 +1,34 @@
+---
+const { essay } = Astro.props;
+
+const aboutUrl = "/about_me#my_cat"
+const imgWidth = "300";
+const imgHeight = "300";
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="stylesheet" href="../styles/index.css">
+
+        <title>{essay.data.title}</title>
+    </head>
+
+    <body>
+        <header>
+            <span><a href={aboutUrl}>←</a>Back to About</span>
+            <h1>{essay.data.title}</h1>
+        </header>
+
+        <main>
+            <slot />
+            <p>{essay.data.summary}</p>
+        </main>
+
+        <footer>
+            <p>{essay.data.date}</p>
+        </footer>
+    </body>
+</html>

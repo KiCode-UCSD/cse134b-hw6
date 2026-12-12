@@ -1,0 +1,11 @@
+---
+import PhotoEssayCard from "./PhotoEssayCard.astro";
+import { getCollection } from "astro:content";
+const allPhotoEssays = await getCollection("photoEssays");
+---
+
+<div class="collection_index">
+    <div class="photo_essay_wrapper">
+        {allPhotoEssays.map((essay: any) => <PhotoEssayCard essay={essay} />)}
+    </div>
+</div>

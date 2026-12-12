@@ -1,0 +1,9 @@
+---
+const { essay } = Astro.props;
+---
+<a href={`/photo-essays/${essay.id}`}>
+    <article>
+        <h3>{essay.data.title}</h3>
+        <p>{essay.data.summary}</p>
+    </article>
+</a>

@@ -1,0 +1,83 @@
+# README
+
+## **Portfolio Walkthrough**
+
+Answer Questions 1, 2, and 5, and choose one option each for Questions 3 and 4. Number your answers and refer to specific URLs, source files, or browser observations. The source notes distinguish published interview prompts from HW6 follow-ups. The experience levels are for this assignment.
+
+These questions draw on published hiring exercises and public interview question banks. Some prompts are quoted directly, and others are adapted for this assignment. Follow the source links to see the original context.
+
+### Question 1 — Visitor Task and Design Decisions
+
+**Expected Experience Level:** Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+
+- Who is your site for, and what is one task a visitor comes to do?
+  - My site is for senior developers and hiring managers looking at my resume and following it to my portfolio site. One task a visitor might do is look at my past projects to guage my experience.
+- Starting at your deployed homepage, which links and controls would the visitor use?
+  - A visitor would use the top navbar to navigate between pages using a mouse and/or keyboard
+- Why did you place the Web Component where you did? How does it help with that task?
+  - I placed my cat fact web component in the about me section where I am talking about my cat. If the visitor is interested in seeing my cat, they might also be interested in knowing some fun facts about cats, which is why I grouped it into that section.
+- Which files define the shared layout, page content, and component?
+  - PhotoEssayCard.astro in the /src/components folder is the template component for one individual card that displays a hermia photo essay. CollectionIndex collects these photos essays into one larger component.
+  - CollectionIndex.astro in the /src/components folder is the base structure for the cat photo collection web component in my about_me page. This is the component that shows the image previews
+  - PhotoEssayLayout.astro in /src/layouts is the shared layout for each cat photo essay as a separate page with a separate url
+  - [slug].astro in /src/pages/photo-essays is the generic container for the layout to apply to all given photo essays to create a separate page for each one with unique urls
+  - the /content/photo-essays folder holds all the raw data .mdx files for the cat photo essays. Adding one .mdx file will add both a photo essay card to the about me, and link that to a new url with the full info from the .mdx file in a separate page linked to from the card.
+- What does the generator produce at build time? What happens in the browser when the visitor uses the component?
+  - the generator produces a static rendering of all the .mdx data into the described components, and separate pages described by the layout.
+  - when the visitor looks at the hermia section of the about me page, they see 3 cards with information about the contents for each. If they click on one, they are taken to a separate page with all the expanded info and a link back to the about me collection component.
+
+### Question 2 — Testing and Failure Recovery
+
+**Expected Experience Level:** Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+
+Use your Part 3 checks to answer this question. Part 3 grades how the component works on your site. Part 4 grades how you explain that behavior and support it with evidence. On your deployed site, what did the visitor see when the request succeeded, when you blocked it, and when you unblocked it and retried? What could the visitor still read or navigate to with JavaScript disabled? Point to the code or markup that handles those cases. 
+
+My cat fact component sees a status message "Yay! cat fact received!" when the api fetch is successful, a "cat fact loading" message while the browser is waiting on the fetch, and a "uh oh something went wrong, please try again" message on a failed fetch. If javascript is disabled, it displays a "Enable JavaScript to load live data for this widge" message. With javascript disabled, the "show/hide" button was still visible, but has no functionality. The widget is still visible in minimized form with the enable js message mentioned before, which is handled by the noscript tag in the about_me html.
+
+### Question 3 — Technical Explanation
+
+Choose one option.
+
+#### A. Static Rendering
+
+**Expected Experience Level:** Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+
+Choose one of your collection detail pages. When is its HTML generated, and what can a visitor read before JavaScript runs? 
+
+I will use my hermia-1.mdx detail page as an example. It's html is generated on site deployment to my netlify page and then is served to user's as they request it. Since my collection pages rely on astro features, they are fully functional without JS and do not use js at all. They are fully static and generated by astro.
+
+### Question 4 — Respond to a Changed Requirement
+
+**Expected Experience Level:** Front-end developer (1–2 years) — propose a technical change, explain the tradeoffs, and describe how you’d test it.
+
+Choose one scenario. Explain both the **design decision** and the **technical approach**. What would change for the visitor or maintainer, and why? Which source files would you change, and what would the code, template, or data do differently? What tradeoff would the change introduce, and how would you test it? A written proposal is enough.
+
+- **B. A Teammate Who Knows Markdown Needs to Add Entries.** How would you make that process easier? Where would you define the required fields, and how would you catch missing information?
+
+I would create docs that describe the technical requirements of the file and examples of how to fill out the .mdx file. To define required fields and catch missing info, I would probably have to refactor the code structure to funnel both the web component on the about page and the layout for the separate urls into one area first that way I could check for prescence of all info fields, check their types, and check for the correct information within the fields before sending the .mdx data into the layout/component prop.
+
+### Question 5 — Evaluate an AI Code Review
+
+**Expected Experience Level:** Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+
+“What actions have you personally taken on recent projects to increase maintainability of your code?” [Front-end Developer Interview Questions — public question bank](https://h5bp.org/Front-end-Developer-Interview-Questions/questions/general-questions/)
+
+Choose a short excerpt from your shared layout, collection template, or Web Component. Use an excerpt you’re comfortable sharing with the AI assistant and including in your submission. Give the assistant the excerpt and use this prompt:
+
+> Review this code from my portfolio for maintainability. Suppose another developer needs to change or extend it next month. Identify one thing that already makes it easy to maintain and suggest one specific improvement. Explain the benefit, one tradeoff, and how I could verify that the behavior still works. Base your review on the code I shared, and tell me if you need more context.
+
+**Take a readable screenshot of the AI’s response and include it in your README.** Use more than one screenshot if needed to show the full response. Check that the screenshots contain only material you’re comfortable including in your submission. Then answer:
+
+- What did the AI recommend? Point to the code in your repository that supports or contradicts its reasoning.
+- Would you adopt, revise, or reject the suggestion? Why? What would you test before making the change?
+
+A written evaluation is enough. Your score reflects how well you check the recommendation against your code and explain your decision.
+
+| Requirement | Details | Points |
+| --- | --- | ---: |
+| Visitor task and design decisions | Describes a concrete task on the deployed site, explains the component’s value and placement, and identifies the source and behavior at build time and in the browser. | 5 |
+| Testing and failure recovery | Reports normal use, API failure and retry, and what works with JavaScript disabled. Identifies the relevant code or fallback. | 5 |
+| Technical explanation | Answers one technical question accurately and supports the answer with evidence from the site. | 3 |
+| Response to a changed requirement | Explains the design rationale and technical implementation, identifies a tradeoff, and describes how to verify the change. | 4 |
+| AI code review evaluation | Includes a readable screenshot of the response, checks the recommendation against the code, and justifies a decision with a concrete verification step. | 3 |
+| **Total** | | **20** |

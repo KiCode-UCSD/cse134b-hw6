@@ -1,7 +1,8 @@
 ---
-import ThemeToggle from "../components/ThemeToggle.astro"
-import TopNavbar from "../components/TopNavbar.astro"
-
+import ThemeToggle from "../components/ThemeToggle.astro";
+import TopNavbar from "../components/TopNavbar.astro";
+import NewsStory from "../components/NewsStory.astro";
+//import { getTopArticles } from "./scripts/topNews.js"
 ---
 
 <html lang="en" class="dark">
@@ -16,6 +17,7 @@ import TopNavbar from "../components/TopNavbar.astro"
 
         <script src="/scripts/main.js" defer></script>
         <script src="/scripts/themes.js" defer></script>
+        <script src="/scripts/topNews.js" defer></script>
 
         <title>Homepage</title>
     </head>
@@ -55,15 +57,25 @@ import TopNavbar from "../components/TopNavbar.astro"
                     I see you've made your way to my little corner of the internet. If you want to know more about me, feel free to roam about!
                 </p>
             </section>
+
+            <h3>Wanna keep up to date? View the latest tech news!</h3>
+            <section id="tech_news">
+                <h4>Headlines For Today</h4>
+                <top-news>
+                    <noscript>
+                        Enable JS to see the latest tech news!
+                    </noscript>
+                </top-news>
+            </section>
         </main>
         <footer>
             <h2 id="contact">Contact me:</h2>
 
-            <contact_info>
+            <contact-info>
                 <span>My <a href="mailto:r8diaz@ucsd.edu">school email</a></span>
                 <span>My <a href="mailto:ki.diaz.2005@gmail.com">personal email</a></span>
                 <span>My <a href="https://www.linkedin.com/in/ki-diaz-7408ba369?trk=people-guest_people_search-card">LinkedIn page</a></span>
-            </contact_info>
+            </contact-info>
         </footer>
     </body> 
 </html>
